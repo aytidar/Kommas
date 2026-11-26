@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Tentang Kami — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}Profil, visi, misi, dan sejarah Yayasan Al-Islam Tambakbayan Yogyakarta.{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a>
+      <span>›</span>
+      <span>Tentang Kami</span>
+    </nav>
+    <h1>Tentang Kami</h1>
+    <p>Mengenal lebih dekat Yayasan Al-Islam Tambakbayan Yogyakarta</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="profil-grid">
+      <div class="profil-logo">
+        <img src="{{ url_for('static', filename='images/logo-yayasan.png') }}"
+             alt="Logo Yayasan Al-Islam" width="180" height="180"
+             onerror="this.style.display='none'" />
+      </div>
+      <div class="profil-text">
+        <h2 class="section-title">Profil Yayasan</h2>
+        <p>Yayasan Al-Islam Yogyakarta adalah lembaga nirlaba yang berdedikasi dalam bidang pendidikan, sosial, dan dakwah Islamiyah. Berpusat di Yogyakarta, kami berkomitmen untuk membangun peradaban ummat melalui pengasuhan dan pendidikan terpadu yang berlandaskan pada nilai-nilai Al-Qur'an dan Sunnah.</p>
+        <p>Juga menjadi institusi pendidikan dan sosial teladan yang mencetak generasi unggul, berakhlak mulia, mandiri, dan bermanfaat bagi masyarakat luas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;">
+
+      <div>
+        <h2 class="section-title" style="font-size:1.4rem;">Visi</h2>
+        <div style="border-left:4px solid var(--green-light);padding-left:1.2rem;margin-top:1rem;">
+          <p style="font-size:1rem;color:var(--gray-600);line-height:1.8;">Menjadi institusi pendidikan dan sosial teladan yang mencetak generasi muslim unggul, berakhlak mulia, mandiri, dan bermanfaat bagi masyarakat luas berdasarkan Al-Qur'an dan Sunnah.</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title" style="font-size:1.4rem;">Misi</h2>
+        <ul style="margin-top:1rem;display:flex;flex-direction:column;gap:.8rem;color:var(--gray-600);font-size:.93rem;">
+          <li style="display:flex;gap:.7rem;"><span style="color:var(--green-light);font-weight:800;flex-shrink:0;">01.</span> Menyelenggarakan pendidikan terpadu yang memadukan kurikulum nasional dan nilai-nilai Islam.</li>
+          <li style="display:flex;gap:.7rem;"><span style="color:var(--green-light);font-weight:800;flex-shrink:0;">02.</span> Memberikan pengasuhan yang layak dan penuh kasih sayang kepada anak-anak yatim, piatu, dan dhuafa.</li>
+          <li style="display:flex;gap:.7rem;"><span style="color:var(--green-light);font-weight:800;flex-shrink:0;">03.</span> Mendirikan dan mengembangkan pusat hafalan Al-Qur'an yang terstruktur dan berkualitas.</li>
+          <li style="display:flex;gap:.7rem;"><span style="color:var(--green-light);font-weight:800;flex-shrink:0;">04.</span> Menjalankan kegiatan dakwah dan kajian Islam yang relevan dan bermanfaat bagi masyarakat.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title">Siap Berkontribusi?</h2>
+    <p class="section-subtitle">Dukung kami dalam misi mulia pendidikan dan pengasuhan generasi Islam.</p>
+    <a href="{{ url_for('donasi') }}" class="btn btn-gold btn-lg">Ikut Berkontribusi</a>
+  </div>
+</section>
+
+{% endblock %}

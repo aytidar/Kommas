@@ -1,0 +1,106 @@
+{% extends "admin/base.html" %}
+{% block title %}Profil Panti — Admin Al-Islam{% endblock %}
+{% block page_title %}Profil Panti Asuhan{% endblock %}
+{% block content %}
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;">
+
+  <!-- Profil & Statistik -->
+  <div class="admin-card">
+    <h2>Data Panti &amp; Statistik Anak</h2>
+    <form method="POST">
+      <input type="hidden" name="action" value="update_profil" />
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="total_anak">Total Anak Asuh</label>
+          <input id="total_anak" class="form-control" type="number" name="total_anak" min="0"
+                 value="{{ profil.total_anak if profil else 0 }}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="putra">Putra</label>
+          <input id="putra" class="form-control" type="number" name="putra" min="0"
+                 value="{{ profil.putra if profil else 0 }}" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="putri">Putri</label>
+        <input id="putri" class="form-control" type="number" name="putri" min="0"
+               value="{{ profil.putri if profil else 0 }}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="visi">Visi Panti</label>
+        <textarea id="visi" class="form-control" name="visi" rows="3"
+                  placeholder="Visi Taman Asuhan Al-Islam...">{{ profil.visi if profil else '' }}</textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="misi">Misi Panti</label>
+        <textarea id="misi" class="form-control" name="misi" rows="5"
+                  placeholder="Misi panti, satu per baris...">{{ profil.misi if profil else '' }}</textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="deskripsi_asrama">Kondisi Asrama</label>
+        <textarea id="deskripsi_asrama" class="form-control" name="deskripsi_asrama" rows="4"
+                  placeholder="Deskripsi kondisi asrama anak SMA dan anak SD/SMP...">{{ profil.deskripsi_asrama if profil else '' }}</textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Simpan Profil</button>
+    </form>
+  </div>
+
+  <!-- Jadwal Kegiatan Harian -->
+  <div>
+    <div class="admin-card">
+      <h2>Tambah Jadwal Harian</h2>
+      <form method="POST">
+        <input type="hidden" name="action" value="tambah_jadwal" />
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="jam">Waktu</label>
+            <input id="jam" class="form-control" type="text" name="jam" required
+                   placeholder="Contoh: 04.00 – 04.30" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="urutan">Urutan</label>
+            <input id="urutan" class="form-control" type="number" name="urutan" value="99" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="kegiatan">Kegiatan</label>
+          <input id="kegiatan" class="form-control" type="text" name="kegiatan" required
+                 placeholder="Contoh: Shalat Subuh &amp; Dzikir" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">➕ Tambah</button>
+      </form>
+    </div>
+
+    <div class="admin-card" style="margin-top:1.5rem;">
+      <h2>Jadwal Saat Ini</h2>
+      {% if jadwal %}
+      <div class="table-wrap">
+        <table class="admin-table">
+          <thead><tr><th>Waktu</th><th>Kegiatan</th><th>Aksi</th></tr></thead>
+          <tbody>
+            {% for j in jadwal %}
+            <tr>
+              <td style="font-weight:700;white-space:nowrap;">{{ j.jam }}</td>
+              <td>{{ j.kegiatan }}</td>
+              <td>
+                <form method="POST" style="display:inline;">
+                  <input type="hidden" name="action" value="hapus_jadwal" />
+                  <input type="hidden" name="jadwal_id" value="{{ j.id }}" />
+                  <button type="submit" class="btn-action btn-action-red" onclick="return confirm('Hapus jadwal ini?')">🗑</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p style="color:var(--gray-400);font-size:.88rem;">Belum ada jadwal. Tambahkan di atas.</p>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

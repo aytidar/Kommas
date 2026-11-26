@@ -1,0 +1,50 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if item else 'Tambah' }} Kegiatan — Admin Al-Islam{% endblock %}
+{% block page_title %}{{ 'Edit' if item else 'Tambah' }} Kegiatan{% endblock %}
+{% block content %}
+
+<div class="admin-card" style="max-width:720px;">
+  <form method="POST" enctype="multipart/form-data">
+    <div class="form-group">
+      <label class="form-label" for="judul">Judul <span class="req">*</span></label>
+      <input id="judul" class="form-control" type="text" name="judul" required
+             value="{{ item.judul if item else '' }}" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="tanggal">Tanggal <span class="req">*</span></label>
+        <input id="tanggal" class="form-control" type="date" name="tanggal" required
+               value="{{ item.tanggal if item else '' }}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="gambar">Gambar Utama</label>
+        <input id="gambar" class="form-control" type="file" name="gambar"
+               accept=".jpg,.jpeg,.png" />
+        {% if item and item.gambar_path %}
+        <div class="form-hint">
+          Gambar saat ini:
+          <a href="{{ url_for('static', filename='uploads/' ~ item.gambar_path) }}" target="_blank">Lihat gambar</a>
+          (upload baru untuk mengganti)
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="ringkasan">Ringkasan</label>
+      <textarea id="ringkasan" class="form-control" name="ringkasan" rows="2"
+                placeholder="Deskripsi singkat yang tampil di daftar kegiatan...">{{ item.ringkasan if item else '' }}</textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="isi">Isi Lengkap</label>
+      <textarea id="isi" class="form-control" name="isi" rows="10"
+                placeholder="Konten lengkap kegiatan. HTML dasar diperbolehkan (p, h2, h3, strong, em, ul, li).">{{ item.isi if item else '' }}</textarea>
+      <div class="form-hint">Tag HTML dasar yang diizinkan: &lt;p&gt;, &lt;h2&gt;, &lt;h3&gt;, &lt;strong&gt;, &lt;em&gt;, &lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;, &lt;br&gt;</div>
+    </div>
+    <div style="display:flex;gap:.8rem;margin-top:1rem;">
+      <button type="submit" class="btn btn-primary">{{ 'Simpan Perubahan' if item else 'Tambah Kegiatan' }}</button>
+      <a href="{{ url_for('admin_kegiatan') }}" class="btn btn-outline">Batal</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

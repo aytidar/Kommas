@@ -1,0 +1,81 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if item else 'Tambah' }} Laporan — Admin Al-Islam{% endblock %}
+{% block page_title %}{{ 'Edit' if item else 'Tambah' }} Laporan Transparansi{% endblock %}
+{% block content %}
+
+<div class="admin-card" style="max-width:720px;">
+  <form method="POST" enctype="multipart/form-data">
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="periode">Periode <span class="req">*</span></label>
+        <input id="periode" class="form-control" type="text" name="periode" required
+               value="{{ item.periode if item else '' }}"
+               placeholder="Contoh: November 2026" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="jumlah_donatur">Jumlah Donatur</label>
+        <input id="jumlah_donatur" class="form-control" type="number" name="jumlah_donatur" min="0"
+               value="{{ item.jumlah_donatur if item else 0 }}" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="total_masuk">Total Donasi Masuk (Rp) <span class="req">*</span></label>
+      <input id="total_masuk" class="form-control" type="number" name="total_masuk" min="0" required
+             value="{{ item.total_masuk if item else 0 }}" />
+      <div class="form-hint">Isi manual sesuai rekap donasi periode ini.</div>
+    </div>
+
+    <hr style="border-color:var(--gray-200);margin:1.5rem 0;" />
+    <h3 style="font-size:.95rem;color:var(--green-dark);margin-bottom:1rem;">Rincian Penggunaan Dana</h3>
+    <div id="rincian-container">
+      {% if rincian %}
+        {% for r in rincian %}
+        <div class="form-row rincian-row">
+          <div class="form-group">
+            <input class="form-control" name="rincian_nama" value="{{ r.kategori }}" placeholder="Nama kategori" />
+          </div>
+          <div class="form-group" style="display:flex;gap:.5rem;">
+            <input class="form-control" name="rincian_nominal" value="{{ r.nominal }}" placeholder="Nominal" style="flex:1;" />
+            <button type="button" class="btn btn-sm" style="background:#fee2e2;color:#991b1b;padding:.45rem .75rem;" onclick="this.closest('.rincian-row').remove()">✕</button>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="form-row rincian-row">
+          <div class="form-group">
+            <input class="form-control" name="rincian_nama" placeholder="Contoh: Konsumsi anak panti" />
+          </div>
+          <div class="form-group" style="display:flex;gap:.5rem;">
+            <input class="form-control" name="rincian_nominal" placeholder="Nominal" style="flex:1;" />
+            <button type="button" class="btn btn-sm" style="background:#fee2e2;color:#991b1b;padding:.45rem .75rem;" onclick="this.closest('.rincian-row').remove()">✕</button>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+    <button type="button" id="add-rincian" class="btn btn-outline btn-sm" style="margin-bottom:1.5rem;">
+      + Tambah Baris Rincian
+    </button>
+
+    <hr style="border-color:var(--gray-200);margin:1.5rem 0;" />
+    <div class="form-group">
+      <label class="form-label" for="catatan">Catatan Pengurus</label>
+      <textarea id="catatan" class="form-control" name="catatan" rows="4"
+                placeholder="Catatan, penjelasan penggunaan, atau informasi tambahan...">{{ item.catatan if item else '' }}</textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="lampiran">Lampiran (opsional)</label>
+      <input id="lampiran" class="form-control" type="file" name="lampiran"
+             accept=".jpg,.jpeg,.png,.pdf" />
+      {% if item and item.lampiran_path %}
+      <div class="form-hint">Lampiran saat ini: <a href="{{ url_for('static', filename='uploads/' ~ item.lampiran_path) }}" target="_blank">Lihat lampiran</a></div>
+      {% endif %}
+    </div>
+
+    <div style="display:flex;gap:.8rem;margin-top:1rem;">
+      <button type="submit" class="btn btn-primary">{{ 'Simpan Perubahan' if item else 'Tambah Laporan' }}</button>
+      <a href="{{ url_for('admin_transparansi') }}" class="btn btn-outline">Batal</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

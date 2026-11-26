@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ item.judul }} — Kegiatan Al-Islam Yogyakarta{% endblock %}
+{% block description %}{{ item.ringkasan[:160] }}{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a>
+      <span>›</span>
+      <a href="{{ url_for('kegiatan') }}">Kegiatan</a>
+      <span>›</span>
+      <span>{{ item.judul[:40] }}{% if item.judul|length > 40 %}…{% endif %}</span>
+    </nav>
+    <h1>{{ item.judul }}</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="article-layout">
+      <p class="article-meta">📅 {{ item.tanggal }}</p>
+      {% if item.gambar_path %}
+      <div class="article-img">
+        <img src="{{ url_for('static', filename='uploads/' ~ item.gambar_path) }}"
+             alt="{{ item.judul }}" style="width:100%;" loading="lazy" />
+      </div>
+      {% endif %}
+      <div class="article-body">
+        {{ item.isi | safe }}
+      </div>
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--gray-200);">
+        <a href="{{ url_for('kegiatan') }}" class="btn btn-outline btn-sm">← Kembali ke Kegiatan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}PPAK YAI — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}PPAK YAI — Pusat Pengkajian dan Pengembangan Al-Islam Yayasan Al-Islam, pusat penggerak ilmu dan penguatan spiritual.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a><span>›</span>
+      <a href="{{ url_for('amal_usaha') }}">Amal Usaha</a><span>›</span>
+      <span>PPAK YAI</span>
+    </nav>
+    <h1>PPAK YAI</h1>
+    <p>Pusat penggerak ilmu dan penguatan spiritual di lingkungan Yayasan Al-Islam.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="card-img-placeholder" style="border-radius:var(--radius-lg);margin-bottom:2rem;" aria-hidden="true">🎓</div>
+    <h2 class="section-title" style="font-size:1.4rem;margin-bottom:1rem;">Tentang PPAK YAI</h2>
+    <p style="color:var(--gray-600);line-height:1.8;margin-bottom:1rem;">PPAK YAI menyelenggarakan kajian strategis dan pembinaan berkelanjutan guna memastikan setiap langkah dakwah dan pendidikan tetap berlandaskan ilmu yang shahih serta relevan dengan tantangan zaman.</p>
+    <p style="color:var(--gray-600);line-height:1.8;margin-bottom:2rem;">Program meliputi kajian rutin mingguan, seminar pendidikan Islam, pelatihan guru, dan forum diskusi lintas unit untuk memperkuat koordinasi dan mutu dakwah di seluruh lingkungan yayasan.</p>
+    <a href="{{ url_for('donasi') }}" class="btn btn-gold">Ikut Berkontribusi</a>
+  </div>
+</section>
+{% endblock %}

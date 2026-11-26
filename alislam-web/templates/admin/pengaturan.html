@@ -1,0 +1,101 @@
+{% extends "admin/base.html" %}
+{% block title %}Pengaturan — Admin Al-Islam{% endblock %}
+{% block page_title %}Pengaturan Website{% endblock %}
+{% block content %}
+
+<form method="POST" enctype="multipart/form-data">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+
+    <!-- Rekening Bank -->
+    <div class="admin-card">
+      <h2>🏦 Rekening Bank</h2>
+      <div class="form-group">
+        <label class="form-label" for="bank_name">Nama Bank</label>
+        <input id="bank_name" class="form-control" type="text" name="bank_name"
+               value="{{ site_settings.get('bank_name', '') }}"
+               placeholder="Contoh: Bank BRI" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="bank_account">Nomor Rekening</label>
+        <input id="bank_account" class="form-control" type="text" name="bank_account"
+               value="{{ site_settings.get('bank_account', '') }}"
+               placeholder="Contoh: 1234-5678-9012" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="bank_holder">Atas Nama</label>
+        <input id="bank_holder" class="form-control" type="text" name="bank_holder"
+               value="{{ site_settings.get('bank_holder', '') }}"
+               placeholder="Nama pemegang rekening" />
+      </div>
+    </div>
+
+    <!-- WhatsApp & QRIS -->
+    <div class="admin-card">
+      <h2>📱 WhatsApp &amp; QRIS</h2>
+      <div class="form-group">
+        <label class="form-label" for="whatsapp_number">Nomor WhatsApp Pengurus</label>
+        <input id="whatsapp_number" class="form-control" type="text" name="whatsapp_number"
+               value="{{ site_settings.get('whatsapp_number', '') }}"
+               placeholder="Contoh: 628123456789 (tanpa +)" />
+        <div class="form-hint">Format internasional, tanpa + atau spasi. Contoh: 628123456789</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="qris_image">Gambar QRIS</label>
+        <input id="qris_image" class="form-control" type="file" name="qris_image"
+               accept=".jpg,.jpeg,.png" />
+        {% set qris = site_settings.get('qris_image', '') %}
+        {% if qris %}
+        <div class="form-hint">
+          QRIS saat ini:
+          <a href="{{ url_for('static', filename='uploads/' ~ qris) }}" target="_blank">Lihat gambar</a>
+          (upload baru untuk mengganti)
+        </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Media Sosial -->
+    <div class="admin-card">
+      <h2>🔗 Media Sosial</h2>
+      <div class="form-group">
+        <label class="form-label" for="youtube_url">URL YouTube</label>
+        <input id="youtube_url" class="form-control" type="url" name="youtube_url"
+               value="{{ site_settings.get('youtube_url', '') }}"
+               placeholder="https://youtube.com/@alislam..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="instagram_url">URL Instagram</label>
+        <input id="instagram_url" class="form-control" type="url" name="instagram_url"
+               value="{{ site_settings.get('instagram_url', '') }}"
+               placeholder="https://instagram.com/alislam..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="facebook_url">URL Facebook</label>
+        <input id="facebook_url" class="form-control" type="url" name="facebook_url"
+               value="{{ site_settings.get('facebook_url', '') }}"
+               placeholder="https://facebook.com/alislam..." />
+      </div>
+    </div>
+
+    <!-- Keamanan -->
+    <div class="admin-card">
+      <h2>🔐 Keamanan</h2>
+      <p style="font-size:.88rem;color:var(--gray-600);line-height:1.7;margin-bottom:1rem;">
+        Untuk mengganti password admin, gunakan command berikut di terminal pada folder proyek:
+      </p>
+      <code style="display:block;background:var(--gray-100);padding:.8rem;border-radius:var(--radius);font-size:.82rem;word-break:break-all;">
+        python3 change_password.py admin <em>password_baru</em>
+      </code>
+      <p style="font-size:.8rem;color:var(--gray-400);margin-top:.8rem;">
+        Atau buka file <code>change_password.py</code> di folder proyek untuk petunjuk lengkap.
+      </p>
+    </div>
+
+  </div>
+
+  <div style="margin-top:1.5rem;">
+    <button type="submit" class="btn btn-primary btn-lg">💾 Simpan Semua Pengaturan</button>
+  </div>
+</form>
+
+{% endblock %}

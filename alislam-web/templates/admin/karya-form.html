@@ -1,0 +1,35 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if item else 'Tambah' }} Karya — Admin Al-Islam{% endblock %}
+{% block page_title %}{{ 'Edit' if item else 'Tambah' }} Karya Anak{% endblock %}
+{% block content %}
+
+<div class="admin-card" style="max-width:580px;">
+  <form method="POST">
+    <div class="form-group">
+      <label class="form-label" for="judul">Judul Karya <span class="req">*</span></label>
+      <input id="judul" class="form-control" type="text" name="judul" required
+             value="{{ item.judul if item else '' }}"
+             placeholder="Contoh: Hafalan Juz 30 oleh Santri Al-Islam" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="pembuat">Nama Pembuat <span class="req">*</span></label>
+      <input id="pembuat" class="form-control" type="text" name="pembuat" required
+             value="{{ item.pembuat if item else '' }}"
+             placeholder="Nama depan + inisial, contoh: Ahmad S." />
+      <div class="form-hint">Hanya nama depan atau inisial yang akan ditampilkan publik untuk menjaga privasi anak.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="video_url">URL Video <span class="req">*</span></label>
+      <input id="video_url" class="form-control" type="url" name="video_url" required
+             value="{{ item.video_url if item else '' }}"
+             placeholder="https://www.youtube.com/watch?v=... atau https://www.instagram.com/reel/..." />
+      <div class="form-hint">Tempel URL YouTube atau Instagram. Thumbnail akan dimuat otomatis.</div>
+    </div>
+    <div style="display:flex;gap:.8rem;margin-top:1rem;">
+      <button type="submit" class="btn btn-primary">{{ 'Simpan Perubahan' if item else 'Tambah Karya' }}</button>
+      <a href="{{ url_for('admin_karya') }}" class="btn btn-outline">Batal</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

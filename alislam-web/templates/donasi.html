@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% block title %}Donasi — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}Donasikan sebagian rezeki Anda untuk mendukung pendidikan dan pengasuhan anak-anak di Yayasan Al-Islam Tambakbayan Yogyakarta.{% endblock %}
+{% block og_title %}Donasi — Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block og_description %}Mari berkolaborasi menciptakan lingkungan belajar yang layak demi mencetak generasi muslim yang cerdas dan mandiri.{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a>
+      <span>›</span>
+      <span>Donasi</span>
+    </nav>
+    <h1>Ikut Berkontribusi</h1>
+    <p>Setiap rupiah yang Anda donasikan adalah cahaya harapan bagi anak-anak kami. Jazakumullah khairan katsiran.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="donasi-layout">
+
+      <!-- Kolom Kiri: Kebutuhan + Form -->
+      <div>
+
+        <!-- Kebutuhan Bulan Ini -->
+        {% if kebutuhan %}
+        <h2 class="section-title" style="font-size:1.3rem;margin-bottom:1.2rem;">Kebutuhan Bulan Ini</h2>
+        <div class="kebutuhan-list" style="margin-bottom:3rem;">
+          {% for k in kebutuhan %}
+          {% set pct = [(k.terkumpul_verified / k.target * 100) | int, 100] | min if k.target > 0 else 0 %}
+          <div class="kebutuhan-card">
+            <h3>{{ k.nama }}</h3>
+            <p>{{ k.deskripsi }}</p>
+            <div class="progress-bar" role="progressbar" aria-valuenow="{{ pct }}" aria-valuemin="0" aria-valuemax="100" aria-label="Progres {{ k.nama }}">
+              <div class="progress-fill" style="width:{{ pct }}%;"></div>
+            </div>
+            <div class="progress-labels">
+              <span>Terkumpul: <strong>Rp {{ "{:,}".format(k.terkumpul_verified).replace(",",".") }}</strong></span>
+              <span>Target: <strong>Rp {{ "{:,}".format(k.target).replace(",",".") }}</strong></span>
+            </div>
+            <button class="btn btn-primary btn-sm"
+                    data-donasi-untuk="{{ k.nama }}"
+                    data-kebutuhan-id="{{ k.id }}"
+                    aria-label="Donasi untuk {{ k.nama }}">
+              Donasi untuk ini
+            </button>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Form Konfirmasi -->
+        <div class="donasi-form-wrap" id="donasi-form-section">
+          <h2 style="font-size:1.1rem;color:var(--green-dark);margin-bottom:1.5rem;padding-bottom:.7rem;border-bottom:2px solid var(--green-pale);">
+            Form Konfirmasi Donasi
+          </h2>
+
+          <form method="POST" action="{{ url_for('donasi_konfirmasi') }}" enctype="multipart/form-data" novalidate>
+            <!-- Honeypot -->
+            <div class="honeypot" aria-hidden="true">
+              <input type="text" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="nama">Nama <span class="req">*</span></label>
+                <input id="nama" class="form-control" type="text" name="nama" required
+                       placeholder="Nama lengkap Anda" autocomplete="name" />
+              </div>
+              <div class="form-group" style="display:flex;align-items:flex-end;padding-bottom:.05rem;">
+                <label class="form-check">
+                  <input type="checkbox" name="is_anonim" value="1" id="is_anonim"
+                         onchange="document.getElementById('nama').disabled=this.checked;" />
+                  Hamba Allah / Anonim
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="nominal">Nominal Donasi (Rp) <span class="req">*</span></label>
+              <input id="nominal" class="form-control" type="text" name="nominal" required
+                     placeholder="Contoh: 100.000" inputmode="numeric" />
+              <div class="form-hint">Masukkan nominal tanpa desimal, misal: 50000</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tujuan">Tujuan Donasi <span class="req">*</span></label>
+              <select id="tujuan" class="form-control" name="tujuan" required>
+                <option value="Umum">Umum (Untuk Kebutuhan Yayasan)</option>
+                {% for k in kebutuhan %}
+                <option value="{{ k.nama }}">{{ k.nama }}</option>
+                {% endfor %}
+              </select>
+              <input type="hidden" id="kebutuhan_id" name="kebutuhan_id" value="" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="metode">Metode Transfer <span class="req">*</span></label>
+                <select id="metode" class="form-control" name="metode" required>
+                  <option value="">— Pilih metode —</option>
+                  <option value="Transfer Bank">Transfer Bank</option>
+                  <option value="QRIS">QRIS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tanggal_transfer">Tanggal Transfer <span class="req">*</span></label>
+                <input id="tanggal_transfer" class="form-control" type="date" name="tanggal_transfer" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="whatsapp">Nomor WhatsApp <span class="req">*</span></label>
+              <input id="whatsapp" class="form-control" type="tel" name="whatsapp" required
+                     placeholder="08xxxxxxxxxx" autocomplete="tel" />
+              <div class="form-hint">Hanya untuk konfirmasi dari pengurus. Tidak ditampilkan publik.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bukti">Bukti Transfer (opsional)</label>
+              <input id="bukti" class="form-control" type="file" name="bukti"
+                     accept=".jpg,.jpeg,.png,.pdf" />
+              <div class="form-hint">JPG, PNG, atau PDF. Maks 5 MB.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="pesan">Pesan / Doa (opsional)</label>
+              <textarea id="pesan" class="form-control" name="pesan" rows="3"
+                        placeholder="Tulis pesan atau doa untuk anak-anak kami..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-lg" style="width:100%;justify-content:center;">
+              Kirim Konfirmasi Donasi
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Kolom Kanan: Cara Donasi -->
+      <aside class="donasi-sidebar" aria-label="Cara donasi">
+
+        <!-- Transfer Bank -->
+        <div class="info-box">
+          <h3>🏦 Transfer Bank</h3>
+          {% set bank_name = site_settings.get('bank_name', '[ISI NAMA BANK]') %}
+          {% set bank_account = site_settings.get('bank_account', '[ISI NO. REKENING]') %}
+          {% set bank_holder = site_settings.get('bank_holder', '[ISI NAMA PEMEGANG REKENING]') %}
+
+          <div class="bank-row">
+            <span class="bank-label">Bank</span>
+            <span class="bank-value">{{ bank_name }}</span>
+          </div>
+          <div class="bank-row">
+            <span class="bank-label">No. Rekening</span>
+            <span class="bank-value" id="bank-account-num">{{ bank_account }}</span>
+          </div>
+          <div class="bank-row" style="margin-bottom:1rem;">
+            <span class="bank-label">Atas Nama</span>
+            <span class="bank-value">{{ bank_holder }}</span>
+          </div>
+          <div data-rekening="{{ bank_account }}">
+            <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center;"
+                    data-copy-rekening="{{ bank_account }}"
+                    aria-label="Salin nomor rekening">
+              Salin nomor rekening
+            </button>
+          </div>
+        </div>
+
+        <!-- QRIS -->
+        <div class="info-box">
+          <h3>📱 QRIS</h3>
+          {% set qris = site_settings.get('qris_image', '') %}
+          {% if qris %}
+          <img id="qris-img" class="qris-img"
+               src="{{ url_for('static', filename='uploads/' ~ qris) }}"
+               alt="QRIS Yayasan Al-Islam" />
+          <button id="download-qris" class="btn btn-outline btn-sm" style="width:100%;justify-content:center;margin-top:.8rem;">
+            Unduh QRIS
+          </button>
+          {% else %}
+          <div style="text-align:center;padding:2rem;color:var(--gray-400);border:2px dashed var(--gray-200);border-radius:var(--radius);">
+            <p style="font-size:.85rem;">[Gambar QRIS belum diunggah. Silakan lengkapi di panel admin.]</p>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Bagikan -->
+        <div class="info-box">
+          <h3>🔗 Bagikan Halaman Ini</h3>
+          <div class="share-row">
+            <a href="https://wa.me/?text={{ 'Yuk berdonasi untuk anak-anak Al-Islam Yogyakarta! ' ~ request.url | urlencode }}"
+               target="_blank" rel="noopener"
+               class="btn btn-outline btn-sm"
+               aria-label="Bagikan ke WhatsApp">
+              WhatsApp
+            </a>
+            <button id="copy-link" class="btn btn-outline btn-sm" aria-label="Salin tautan">
+              Salin Tautan
+            </button>
+            <button id="share-web" class="btn btn-outline btn-sm"
+                    data-title="Donasi Al-Islam Yogyakarta"
+                    data-text="Mari berdonasi untuk anak-anak di Yayasan Al-Islam Tambakbayan Yogyakarta."
+                    aria-label="Bagikan">
+              Bagikan
+            </button>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

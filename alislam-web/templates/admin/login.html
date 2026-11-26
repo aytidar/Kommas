@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login Admin — Al-Islam Yogyakarta</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  <meta name="robots" content="noindex,nofollow" />
+</head>
+<body>
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="{{ url_for('static', filename='images/logo-yayasan.png') }}"
+           alt="Logo Al-Islam" onerror="this.style.display='none'" />
+      <h1>Al-Islam Admin</h1>
+      <p>Panel pengurus Yayasan Al-Islam</p>
+    </div>
+
+    {% if error %}
+    <div class="flash flash-error" role="alert" style="margin-bottom:1rem;">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('admin_login') }}">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input id="username" class="form-control" type="text" name="username"
+               required autocomplete="username" autofocus />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input id="password" class="form-control" type="password" name="password"
+               required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem;">
+        Masuk
+      </button>
+    </form>
+
+    <p style="text-align:center;margin-top:1.5rem;font-size:.8rem;color:var(--gray-400);">
+      <a href="{{ url_for('beranda') }}" style="color:var(--green-light);">← Kembali ke website</a>
+    </p>
+  </div>
+</div>
+</body>
+</html>

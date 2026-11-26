@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Terima Kasih — Donasi Al-Islam Yogyakarta{% endblock %}
+{% block content %}
+
+<section class="section">
+  <div class="container">
+    <div class="thankyou-box">
+      <div class="thankyou-icon" aria-hidden="true">✅</div>
+      <h1>Jazakumullah Khairan!</h1>
+      <p>Konfirmasi donasi Anda telah kami terima. Pengurus akan memverifikasi transfer dalam 1×24 jam hari kerja.</p>
+
+      <div style="background:var(--gray-50);border-radius:var(--radius);padding:1rem;margin:1.2rem 0;text-align:left;font-size:.88rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+          <span style="color:var(--gray-400);">Nama</span>
+          <strong>{{ nama }}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+          <span style="color:var(--gray-400);">Nominal</span>
+          <strong>Rp {{ "{:,}".format(nominal).replace(",",".") }}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:.4rem;">
+          <span style="color:var(--gray-400);">Tujuan</span>
+          <strong>{{ tujuan }}</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:var(--gray-400);">No. Konfirmasi</span>
+          <strong>#{{ rowid }}</strong>
+        </div>
+      </div>
+
+      <p style="font-size:.85rem;color:var(--gray-400);">Untuk mempercepat verifikasi, klik tombol di bawah untuk mengirim konfirmasi langsung via WhatsApp ke pengurus.</p>
+
+      <a href="{{ wa_link }}" target="_blank" rel="noopener"
+         class="btn btn-gold btn-lg" style="width:100%;justify-content:center;margin-bottom:1rem;">
+        Konfirmasi via WhatsApp ke Pengurus
+      </a>
+
+      <a href="{{ url_for('beranda') }}" class="btn btn-outline" style="width:100%;justify-content:center;">
+        Kembali ke Beranda
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

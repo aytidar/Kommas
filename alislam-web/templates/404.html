@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Halaman Tidak Ditemukan — Al-Islam Yogyakarta{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container" style="text-align:center;padding:5rem 0;">
+    <div style="font-size:4rem;margin-bottom:1rem;" aria-hidden="true">🔍</div>
+    <h1 style="font-size:2rem;color:var(--green-dark);margin-bottom:.8rem;">Halaman Tidak Ditemukan</h1>
+    <p style="color:var(--gray-600);margin-bottom:2rem;">Halaman yang Anda cari tidak ada atau telah dipindahkan.</p>
+    <a href="{{ url_for('beranda') }}" class="btn btn-primary">Kembali ke Beranda</a>
+  </div>
+</section>
+{% endblock %}

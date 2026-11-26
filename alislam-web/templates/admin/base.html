@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Admin — Al-Islam Yogyakarta{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  <meta name="robots" content="noindex,nofollow" />
+</head>
+<body>
+<div class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" role="navigation" aria-label="Admin navigasi">
+    <div class="admin-sidebar-logo">
+      <img src="{{ url_for('static', filename='images/logo-yayasan.png') }}"
+           alt="Logo Al-Islam" onerror="this.style.display='none'" />
+      Admin Al-Islam
+    </div>
+    <nav class="admin-nav">
+      <div class="nav-section">Utama</div>
+      <a href="{{ url_for('admin_dashboard') }}" class="{{ 'active' if request.endpoint == 'admin_dashboard' }}">📊 Dashboard</a>
+
+      <div class="nav-section">Donasi</div>
+      <a href="{{ url_for('admin_donasi') }}" class="{{ 'active' if request.endpoint == 'admin_donasi' }}">💳 Konfirmasi Donasi</a>
+      <a href="{{ url_for('admin_kebutuhan') }}" class="{{ 'active' if 'kebutuhan' in request.endpoint }}">📋 Kebutuhan</a>
+
+      <div class="nav-section">Konten</div>
+      <a href="{{ url_for('admin_kegiatan') }}" class="{{ 'active' if 'kegiatan' in request.endpoint }}">📰 Kegiatan</a>
+      <a href="{{ url_for('admin_karya') }}" class="{{ 'active' if 'karya' in request.endpoint }}">🎬 Karya Anak</a>
+      <a href="{{ url_for('admin_transparansi') }}" class="{{ 'active' if 'transparansi' in request.endpoint }}">📊 Transparansi</a>
+      <a href="{{ url_for('admin_panti_profil') }}" class="{{ 'active' if request.endpoint == 'admin_panti_profil' }}">🏠 Profil Panti</a>
+
+      <div class="nav-section">Sistem</div>
+      <a href="{{ url_for('admin_pengaturan') }}" class="{{ 'active' if request.endpoint == 'admin_pengaturan' }}">⚙️ Pengaturan</a>
+      <a href="{{ url_for('beranda') }}" target="_blank">🌐 Lihat Website</a>
+      <a href="{{ url_for('admin_logout') }}">🚪 Keluar</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="admin-main" id="main-content">
+    <div class="admin-topbar">
+      <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+      <span style="font-size:.82rem;color:var(--gray-400);">
+        Halo, <strong>{{ session.get('admin_username', 'Admin') }}</strong>
+      </span>
+    </div>
+
+    <div class="admin-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}" role="alert">{{ message }}</div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+</div>
+<script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

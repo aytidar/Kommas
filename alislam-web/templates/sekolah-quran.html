@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Sekolah Qur'an — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}Sekolah Qur'an — wadah mencetak generasi penghafal Al-Qur'an (Hafidz/Hafidzah) yang berdedikasi tinggi.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a><span>›</span>
+      <a href="{{ url_for('amal_usaha') }}">Amal Usaha</a><span>›</span>
+      <span>Sekolah Qur'an</span>
+    </nav>
+    <h1>Sekolah Qur'an</h1>
+    <p>Mencetak generasi penghafal Al-Qur'an yang berdedikasi tinggi.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="card-img-placeholder" style="border-radius:var(--radius-lg);margin-bottom:2rem;" aria-hidden="true">🕌</div>
+    <h2 class="section-title" style="font-size:1.4rem;margin-bottom:1rem;">Tentang Sekolah Qur'an</h2>
+    <p style="color:var(--gray-600);line-height:1.8;margin-bottom:1rem;">Melalui metode tahfidz yang terukur dan lingkungan yang suportif, kami membimbing santri untuk menjaga hafalan yang kuat (<em>itqan</em>) sekaligus menanamkan karakter Qur'ani dalam keseharian.</p>
+    <p style="color:var(--gray-600);line-height:1.8;margin-bottom:2rem;">Setiap santri mendapat bimbingan individual dari ustaz/ustazah yang berpengalaman, dengan target hafalan yang disesuaikan kemampuan dan usia. Program berjenjang dari Juz 30 hingga 30 Juz penuh.</p>
+    <a href="{{ url_for('donasi') }}" class="btn btn-gold">Ikut Berkontribusi</a>
+  </div>
+</section>
+{% endblock %}

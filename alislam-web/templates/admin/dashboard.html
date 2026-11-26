@@ -1,0 +1,59 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard — Admin Al-Islam{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="stats-cards">
+  <div class="stats-card">
+    <div class="sc-num">{{ total_donasi }}</div>
+    <div class="sc-label">Total Konfirmasi Donasi</div>
+  </div>
+  <div class="stats-card">
+    <div class="sc-num" style="font-size:1.3rem;">Rp {{ "{:,}".format(total_verified).replace(",",".") }}</div>
+    <div class="sc-label">Total Terverifikasi</div>
+  </div>
+  <div class="stats-card">
+    <div class="sc-num">{{ total_kegiatan }}</div>
+    <div class="sc-label">Kegiatan / Berita</div>
+  </div>
+  <div class="stats-card">
+    <div class="sc-num">{{ total_karya }}</div>
+    <div class="sc-label">Karya Anak</div>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+
+  <div class="admin-card">
+    <h2>Aksi Cepat</h2>
+    <div style="display:flex;flex-direction:column;gap:.6rem;">
+      <a href="{{ url_for('admin_donasi') }}" class="btn btn-outline btn-sm">💳 Kelola Donasi</a>
+      <a href="{{ url_for('admin_kebutuhan_tambah') }}" class="btn btn-outline btn-sm">➕ Tambah Kebutuhan</a>
+      <a href="{{ url_for('admin_kegiatan_tambah') }}" class="btn btn-outline btn-sm">📰 Tambah Kegiatan</a>
+      <a href="{{ url_for('admin_karya_tambah') }}" class="btn btn-outline btn-sm">🎬 Tambah Karya Anak</a>
+      <a href="{{ url_for('admin_transparansi_tambah') }}" class="btn btn-outline btn-sm">📊 Tambah Laporan Transparansi</a>
+      <a href="{{ url_for('admin_pengaturan') }}" class="btn btn-outline btn-sm">⚙️ Pengaturan Website</a>
+    </div>
+  </div>
+
+  <div class="admin-card">
+    <h2>Informasi Sistem</h2>
+    <div style="font-size:.86rem;color:var(--gray-600);line-height:2;">
+      <div>🔐 Login sebagai: <strong>{{ session.get('admin_username') }}</strong></div>
+      <div>🗄️ Database: SQLite</div>
+      <div style="margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--gray-100);">
+        <strong style="color:var(--green-dark);">Langkah awal yang perlu dilakukan:</strong>
+        <ol style="margin-top:.5rem;padding-left:1.3rem;line-height:2;font-size:.82rem;">
+          <li>Isi data rekening bank di <a href="{{ url_for('admin_pengaturan') }}" style="color:var(--green-dark);">Pengaturan</a></li>
+          <li>Upload gambar QRIS di Pengaturan</li>
+          <li>Isi nomor WhatsApp pengurus di Pengaturan</li>
+          <li>Tambah jadwal harian panti di <a href="{{ url_for('admin_panti_profil') }}" style="color:var(--green-dark);">Profil Panti</a></li>
+          <li>Ganti password admin segera</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

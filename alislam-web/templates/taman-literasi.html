@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Taman Literasi Al-Qur'an — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}Taman Literasi Al-Qur'an — pusat bimbingan untuk memperdalam membaca, tajwid, hingga tadabbur Al-Qur'an.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a><span>›</span>
+      <a href="{{ url_for('amal_usaha') }}">Amal Usaha</a><span>›</span>
+      <span>Taman Literasi Al-Qur'an</span>
+    </nav>
+    <h1>Taman Literasi Al-Qur'an</h1>
+    <p>Jembatan utama bagi ummat untuk mencintai dan memahami Kalamullah.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="card-img-placeholder" style="border-radius:var(--radius-lg);margin-bottom:2rem;" aria-hidden="true">📖</div>
+    <h2 class="section-title" style="font-size:1.4rem;margin-bottom:1rem;">Tentang Taman Literasi Al-Qur'an</h2>
+    <p style="color:var(--gray-600);line-height:1.8;margin-bottom:1rem;">Taman Literasi Al-Qur'an hadir sebagai pusat bimbingan bagi santri untuk memperdalam kemampuan membaca, tajwid, hingga tadabbur Al-Qur'an guna mewujudkan masyarakat yang melek literasi kitab suci.</p>
+    <p style="color:var(--gray-600);line-height:1.8;margin-bottom:2rem;">Program kami mencakup kelas iqra' untuk pemula, bimbingan tajwid, kelas tartil, hingga kelas tadabbur untuk memahami makna dan kandungan ayat suci Al-Qur'an secara mendalam.</p>
+    <a href="{{ url_for('donasi') }}" class="btn btn-gold">Ikut Berkontribusi</a>
+  </div>
+</section>
+{% endblock %}

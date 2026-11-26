@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}SD Al-Islam — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}SD Al-Islam — sekolah unggulan yang memadukan kecerdasan intelektual dengan kekuatan karakter Islami.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a><span>›</span>
+      <a href="{{ url_for('amal_usaha') }}">Amal Usaha</a><span>›</span>
+      <span>SD Al-Islam</span>
+    </nav>
+    <h1>SD Al-Islam</h1>
+    <p>Mewujudkan sekolah unggulan yang memadukan kecerdasan intelektual dengan kekuatan karakter Islami.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container" style="max-width:760px;">
+    <div class="card-img-placeholder" style="border-radius:var(--radius-lg);margin-bottom:2rem;" aria-hidden="true">📚</div>
+    <h2 class="section-title" style="font-size:1.4rem;margin-bottom:1rem;">Tentang SD Al-Islam</h2>
+    <p style="color:var(--gray-600);line-height:1.8;margin-bottom:1rem;">SD Al-Islam membimbing setiap siswa untuk berprestasi secara akademik dan istiqomah dalam ibadah. Kurikulum nasional diperkuat dengan pelajaran Al-Qur'an, tahfidz, fiqih, dan pembinaan karakter Islami setiap hari.</p>
+    <p style="color:var(--gray-600);line-height:1.8;margin-bottom:2rem;">Kami percaya bahwa kecerdasan sejati lahir dari perpaduan ilmu pengetahuan dan iman yang kuat, sehingga setiap lulusan siap menghadapi tantangan zaman tanpa kehilangan identitas keislamannya.</p>
+    <a href="{{ url_for('donasi') }}" class="btn btn-gold">Ikut Berkontribusi</a>
+  </div>
+</section>
+{% endblock %}

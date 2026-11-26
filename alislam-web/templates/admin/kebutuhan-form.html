@@ -1,0 +1,45 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if item else 'Tambah' }} Kebutuhan — Admin Al-Islam{% endblock %}
+{% block page_title %}{{ 'Edit' if item else 'Tambah' }} Kebutuhan{% endblock %}
+{% block content %}
+
+<div class="admin-card" style="max-width:580px;">
+  <form method="POST">
+    <div class="form-group">
+      <label class="form-label" for="nama">Nama Kebutuhan <span class="req">*</span></label>
+      <input id="nama" class="form-control" type="text" name="nama" required
+             value="{{ item.nama if item else '' }}" placeholder="Contoh: Biaya Makan Bulanan" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="deskripsi">Deskripsi</label>
+      <textarea id="deskripsi" class="form-control" name="deskripsi" rows="3"
+                placeholder="Jelaskan kebutuhan ini secara singkat...">{{ item.deskripsi if item else '' }}</textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="target">Target Nominal (Rp)</label>
+        <input id="target" class="form-control" type="number" name="target" min="0"
+               value="{{ item.target if item else 0 }}" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="urutan">Urutan Tampil</label>
+        <input id="urutan" class="form-control" type="number" name="urutan" min="1"
+               value="{{ item.urutan if item else 99 }}" />
+      </div>
+    </div>
+    {% if item %}
+    <div class="form-group">
+      <label class="form-check">
+        <input type="checkbox" name="aktif" value="1" {{ 'checked' if item.aktif }} />
+        Tampilkan di halaman donasi
+      </label>
+    </div>
+    {% endif %}
+    <div style="display:flex;gap:.8rem;margin-top:1rem;">
+      <button type="submit" class="btn btn-primary">{{ 'Simpan Perubahan' if item else 'Tambah Kebutuhan' }}</button>
+      <a href="{{ url_for('admin_kebutuhan') }}" class="btn btn-outline">Batal</a>
+    </div>
+  </form>
+</div>
+
+{% endblock %}

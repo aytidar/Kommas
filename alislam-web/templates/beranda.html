@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}Yayasan yang bergerak dalam pendidikan, dakwah dan kemanusiaan. Amal Usaha berupa Panti Asuhan, Rumah Tahfidz, TK, dan SD Al-Islam Tambakbayan Sleman, DIY.{% endblock %}
+
+{% block content %}
+
+<!-- ══ HERO ══════════════════════════════════════════════════════════════ -->
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-label">Yayasan</span>
+      <h1 id="hero-heading">Al-Islam Tambakbayan Yogyakarta</h1>
+      <p>Yayasan yang bergerak dalam pendidikan, dakwah dan kemanusiaan. Amal Usaha Yang dimiliki berupa Panti Asuhan, Rumah Tahfidz, Taman Kanak-Kanak, dan Sekolah Dasar Al-Islam Tambakbayan Sleman, Daerah Istimewa Yogyakarta.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('tentang') }}" class="btn btn-outline-white">Tentang Kami</a>
+        <a href="{{ url_for('donasi') }}" class="btn btn-gold">Ikut Berkontribusi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AMAL USAHA ════════════════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="amal-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title" id="amal-heading">Amal Usaha Yayasan Al-Islam Yogyakarta</h2>
+      </div>
+      <a href="{{ url_for('amal_usaha') }}" class="section-link">
+        Lihat Semua
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+
+    <div class="card-grid">
+
+      <!-- Taman Asuhan -->
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">🏠</div>
+        <div class="card-body">
+          <h3 class="card-title">Taman Asuhan Al Islam</h3>
+          <p class="card-text">Rumah bagi kasih sayang dan harapan. Taman Asuhan Al-Islam hadir sebagai tempat bernaung bagi anak-anak untuk tumbuh menjadi pribadi yang mandiri, berakhlak mulia, dan berlandaskan nilai-nilai Islami di jantung Yogyakarta.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('taman_asuhan') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- TK Al-Islam -->
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">🌱</div>
+        <div class="card-body">
+          <h3 class="card-title">TK Al-Islam</h3>
+          <p class="card-text">Membentuk fondasi generasi mulia sejak dini. TK Al-Islam menghadirkan lingkungan belajar yang ceria dan islami untuk menumbuhkan kreativitas, kemandirian, dan kecintaan anak pada Al-Qur'an.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('tk_alislam') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- SD Al-Islam -->
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">📚</div>
+        <div class="card-body">
+          <h3 class="card-title">SD Al-Islam</h3>
+          <p class="card-text">Mewujudkan sekolah unggulan yang memadukan kecerdasan intelektual dengan kekuatan karakter Islami. SD Al-Islam membimbing setiap siswa untuk berprestasi secara akademik dan istiqomah dalam ibadah.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('sd_alislam') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Taman Literasi -->
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">📖</div>
+        <div class="card-body">
+          <h3 class="card-title">Taman Literasi Al-Qur'an</h3>
+          <p class="card-text">Jembatan utama bagi ummat untuk mencintai dan memahami Kalamullah. Taman Literasi Al-Qur'an hadir sebagai pusat bimbingan bagi santri untuk memperdalam kemampuan membaca, tajwid, hingga tadabbur Al-Qur'an guna mewujudkan masyarakat yang melek literasi kitab suci.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('taman_literasi') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sekolah Quran -->
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">🕌</div>
+        <div class="card-body">
+          <h3 class="card-title">Sekolah Qur'an</h3>
+          <p class="card-text">Wadah khusus dalam mencetak generasi penghafal Al-Qur'an (Hafidz/Hafidzah) yang berdedikasi tinggi. Melalui metode tahfidz yang terukur dan lingkungan yang suportif, kami membimbing santri untuk menjaga hafalan yang kuat (<em>itqan</em>) sekaligus menanamkan karakter Qur'ani dalam keseharian.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('sekolah_quran') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- PPAK YAI -->
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">🎓</div>
+        <div class="card-body">
+          <h3 class="card-title">PPAK YAI</h3>
+          <p class="card-text">Pusat penggerak ilmu dan penguatan spiritual di lingkungan Yayasan Al-Islam. PPAK YAI menyelenggarakan kajian strategis dan pembinaan berkelanjutan guna memastikan setiap langkah dakwah dan pendidikan tetap berlandaskan ilmu yang shahih serta relevan dengan tantangan zaman.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('ppak_yai') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROFIL YAYASAN ════════════════════════════════════════════════════ -->
+<section class="section section-alt" aria-labelledby="profil-heading">
+  <div class="container">
+    <div class="profil-grid">
+      <div class="profil-logo">
+        <img src="{{ url_for('static', filename='images/logo-yayasan.png') }}"
+             alt="Logo Yayasan Al-Islam"
+             width="180" height="180"
+             onerror="this.style.display='none'" />
+      </div>
+      <div class="profil-text">
+        <h2 id="profil-heading" class="section-title">Profil Yayasan Al-Islam</h2>
+        <p>Yayasan Al-Islam Yogyakarta adalah lembaga nirlaba yang berdedikasi dalam bidang pendidikan, sosial, dan dakwah Islamiyah. Berpusat di Yogyakarta, kami berkomitmen untuk membangun peradaban ummat melalui pengasuhan dan pendidikan terpadu yang berlandaskan pada nilai-nilai Al-Qur'an dan Sunnah.</p>
+        <p>Juga menjadi institusi pendidikan dan sosial teladan yang mencetak generasi unggul, berakhlak mulia, mandiri, dan bermanfaat bagi masyarakat luas.</p>
+        <a href="{{ url_for('tentang') }}" class="btn btn-primary">Selengkapnya</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KENAPA AL-ISLAM ════════════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="why-heading">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <h2 class="section-title" id="why-heading">Kenapa Harus Yayasan Al-Islam?</h2>
+    </div>
+    <div class="why-grid">
+
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div>
+          <h3>Kurikulum Terpadu</h3>
+          <p>Memadukan pendidikan akademik nasional dengan penguatan nilai-nilai keislaman dan adab sejak dini.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div>
+          <h3>Lingkungan Islami</h3>
+          <p>Menciptakan suasana belajar yang aman, nyaman, dan mendukung pembiasaan ibadah harian santri.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div>
+          <h3>Tenaga Pendidik Kompeten</h3>
+          <p>Dibimbing oleh pengajar yang berpengalaman, sabar, dan berdedikasi dalam membentuk karakter anak.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ TEASER: KEGIATAN, KARYA ANAK, TRANSPARANSI ═══════════════════════ -->
+<section class="section section-alt" aria-label="Aktivitas terbaru">
+  <div class="container">
+    <div class="teaser-row">
+
+      <!-- Kegiatan Terbaru -->
+      <div class="teaser-card">
+        <div class="teaser-icon" aria-hidden="true">📰</div>
+        <h3>Kegiatan Terbaru</h3>
+        {% if kegiatan %}
+          {% set k = kegiatan[0] %}
+          <p>{{ k.ringkasan[:100] }}{% if k.ringkasan|length > 100 %}…{% endif %}</p>
+        {% else %}
+          <p>Ikuti perkembangan kegiatan dan berita terbaru dari seluruh unit Al-Islam.</p>
+        {% endif %}
+        <a href="{{ url_for('kegiatan') }}" class="section-link">
+          Lihat Kegiatan
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Karya Anak -->
+      <div class="teaser-card">
+        <div class="teaser-icon" aria-hidden="true">🎬</div>
+        <h3>Karya Anak</h3>
+        {% if karya %}
+          <p>{{ karya[0].judul }} — dan {{ karya|length - 1 if karya|length > 1 else 'banyak' }} karya lainnya dari anak-anak berbakat kami.</p>
+        {% else %}
+          <p>Saksikan video dan karya inspiratif yang dibuat langsung oleh anak-anak panti dan santri kami.</p>
+        {% endif %}
+        <a href="{{ url_for('karya_anak') }}" class="section-link">
+          Lihat Karya
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <!-- Transparansi -->
+      <div class="teaser-card">
+        <div class="teaser-icon" aria-hidden="true">📊</div>
+        <h3>Transparansi</h3>
+        {% if transparansi %}
+          <p>Laporan {{ transparansi.periode }}: {{ "{:,}".format(transparansi.total_masuk).replace(",",".") }} dari {{ transparansi.jumlah_donatur }} donatur.</p>
+        {% else %}
+          <p>Kami terbuka tentang pengelolaan donasi. Lihat laporan bulanan penggunaan dana secara jelas.</p>
+        {% endif %}
+        <a href="{{ url_for('transparansi') }}" class="section-link">
+          Lihat Laporan
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA AKHIR ══════════════════════════════════════════════════════════ -->
+<section class="cta-banner" aria-labelledby="cta-heading">
+  <div class="container">
+    <h2 id="cta-heading">Ulurkan Tangan, Nyalakan Harapan Pendidikan Mereka</h2>
+    <p>Mari berkolaborasi menciptakan lingkungan belajar yang layak bagi santri dan siswa kami demi mencetak generasi muslim yang cerdas dan mandiri.</p>
+    <a href="{{ url_for('donasi') }}" class="btn btn-gold btn-lg">Ikut Berkontribusi</a>
+  </div>
+</section>
+
+{% endblock %}

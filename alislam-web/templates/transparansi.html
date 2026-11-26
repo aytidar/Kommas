@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Transparansi — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}Laporan bulanan pengelolaan donasi dan penggunaan dana Yayasan Al-Islam Tambakbayan Yogyakarta.{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a>
+      <span>›</span>
+      <span>Transparansi</span>
+    </nav>
+    <h1>Transparansi Keuangan</h1>
+    <p>Kami terbuka tentang pengelolaan setiap donasi yang diamanahkan kepada kami</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    {% if items %}
+
+    <!-- Chart (bar grafik ringkas) -->
+    {% if items|length >= 2 %}
+    <div class="admin-card" style="margin-bottom:2.5rem;">
+      <h2 style="font-size:1rem;color:var(--green-dark);margin-bottom:1rem;padding-bottom:.6rem;border-bottom:2px solid var(--green-pale);">Grafik Total Donasi per Periode</h2>
+      <div id="trans-chart-wrap" class="chart-container"
+           data-labels='{{ items | reverse | list | map(attribute="periode") | list | tojson }}'
+           data-values='{{ items | reverse | list | map(attribute="total_masuk") | list | tojson }}'
+           style="height:160px;overflow:hidden;">
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="transparansi-grid">
+      {% for item in items %}
+      <article class="trans-card">
+        <div class="periode">{{ item.periode }}</div>
+        <h2 class="card-title" style="font-size:1.1rem;margin-bottom:.2rem;">
+          Rp {{ "{:,}".format(item.total_masuk).replace(",",".") }}
+        </h2>
+        <div class="meta">{{ item.jumlah_donatur }} donatur · {{ item.created_at[:10] }}</div>
+        {% if item.catatan %}
+        <p style="font-size:.85rem;color:var(--gray-600);margin-bottom:1rem;line-height:1.6;">{{ item.catatan[:100] }}{% if item.catatan|length > 100 %}…{% endif %}</p>
+        {% endif %}
+        <a href="{{ url_for('transparansi_detail', id_=item.id) }}" class="btn btn-primary btn-sm">Lihat Rincian</a>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div style="text-align:center;padding:4rem 0;color:var(--gray-400);">
+      <div style="font-size:3rem;margin-bottom:1rem;" aria-hidden="true">📊</div>
+      <h2 style="font-size:1.1rem;color:var(--gray-600);margin-bottom:.5rem;">Laporan belum tersedia</h2>
+      <p style="font-size:.88rem;">Laporan keuangan akan ditambahkan oleh pengurus setiap bulan.</p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Init chart for transparansi page
+(function() {
+  var wrap = document.getElementById('trans-chart-wrap');
+  if (!wrap) return;
+  var labels = JSON.parse(wrap.dataset.labels || '[]');
+  var values = JSON.parse(wrap.dataset.values || '[]');
+  if (!labels.length) return;
+  var max = Math.max.apply(null, values.concat([1]));
+  var html = '<div style="display:flex;align-items:flex-end;gap:8px;height:120px;padding:0 4px;">';
+  labels.forEach(function(label, i) {
+    var pct = Math.max(4, (values[i] / max) * 100);
+    var display = values[i] >= 1000000 ? 'Rp'+(values[i]/1000000).toFixed(1)+'jt' : values[i] >= 1000 ? 'Rp'+(values[i]/1000).toFixed(0)+'rb' : 'Rp'+values[i];
+    html += '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;">';
+    html += '<span style="font-size:.65rem;color:#4b5563;font-weight:600;">'+display+'</span>';
+    html += '<div style="width:100%;height:'+pct+'%;background:linear-gradient(180deg,#40916c,#1a4731);border-radius:4px 4px 0 0;" title="'+label+': '+display+'"></div>';
+    html += '<span style="font-size:.62rem;color:#9ca3af;text-align:center;word-break:break-word;">'+label+'</span>';
+    html += '</div>';
+  });
+  html += '</div>';
+  wrap.innerHTML = html;
+})();
+</script>
+{% endblock %}

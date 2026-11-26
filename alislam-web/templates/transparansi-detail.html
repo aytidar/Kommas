@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}{{ item.periode }} — Transparansi Al-Islam Yogyakarta{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a>
+      <span>›</span>
+      <a href="{{ url_for('transparansi') }}">Transparansi</a>
+      <span>›</span>
+      <span>{{ item.periode }}</span>
+    </nav>
+    <h1>Laporan {{ item.periode }}</h1>
+    <p>Rincian pengelolaan donasi periode {{ item.periode }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:760px;">
+
+    <!-- Ringkasan -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem;">
+      <div class="stat-box">
+        <div class="stat-num" style="font-size:1.8rem;">Rp {{ "{:,}".format(item.total_masuk).replace(",",".") }}</div>
+        <div class="stat-label">Total Donasi Masuk</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="font-size:1.8rem;">{{ item.jumlah_donatur }}</div>
+        <div class="stat-label">Jumlah Donatur</div>
+      </div>
+    </div>
+
+    <!-- Catatan -->
+    {% if item.catatan %}
+    <div class="admin-card" style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1rem;color:var(--green-dark);margin-bottom:.8rem;">Catatan Pengurus</h2>
+      <p style="color:var(--gray-600);line-height:1.8;white-space:pre-line;">{{ item.catatan }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Rincian Penggunaan -->
+    {% if rincian %}
+    <div class="admin-card" style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1rem;color:var(--green-dark);margin-bottom:1rem;">Rincian Penggunaan Dana</h2>
+      <div class="table-wrap">
+        <table class="rincian-table">
+          <thead>
+            <tr>
+              <th scope="col">Kategori</th>
+              <th scope="col" style="text-align:right;">Nominal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% set total_rincian = namespace(val=0) %}
+            {% for r in rincian %}
+            {% set total_rincian.val = total_rincian.val + r.nominal %}
+            <tr>
+              <td>{{ r.kategori }}</td>
+              <td style="text-align:right;">Rp {{ "{:,}".format(r.nominal).replace(",",".") }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+          <tfoot>
+            <tr>
+              <td style="font-weight:800;color:var(--green-dark);">Total Penggunaan</td>
+              <td style="text-align:right;font-weight:800;color:var(--green-dark);">Rp {{ "{:,}".format(total_rincian.val).replace(",",".") }}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+
+    <!-- Lampiran -->
+    {% if item.lampiran_path %}
+    <div class="admin-card" style="margin-bottom:1.5rem;">
+      <h2 style="font-size:1rem;color:var(--green-dark);margin-bottom:.8rem;">Lampiran Bukti</h2>
+      {% if item.lampiran_path.endswith('.pdf') %}
+        <a href="{{ url_for('static', filename='uploads/' ~ item.lampiran_path) }}"
+           target="_blank" class="btn btn-outline btn-sm">📄 Unduh PDF Lampiran</a>
+      {% else %}
+        <img src="{{ url_for('static', filename='uploads/' ~ item.lampiran_path) }}"
+             alt="Lampiran {{ item.periode }}" style="max-width:100%;border-radius:var(--radius);" loading="lazy" />
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('transparansi') }}" class="btn btn-outline btn-sm">← Kembali ke Transparansi</a>
+
+  </div>
+</section>
+
+{% endblock %}

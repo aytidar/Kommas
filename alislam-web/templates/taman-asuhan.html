@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Taman Asuhan Al-Islam — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}Taman Asuhan Al-Islam — tempat bernaung bagi anak-anak untuk tumbuh menjadi pribadi yang mandiri, berakhlak mulia, dan berlandaskan nilai-nilai Islami.{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a>
+      <span>›</span>
+      <a href="{{ url_for('amal_usaha') }}">Amal Usaha</a>
+      <span>›</span>
+      <span>Taman Asuhan Al-Islam</span>
+    </nav>
+    <h1>Taman Asuhan Al-Islam</h1>
+    <p>Rumah bagi kasih sayang dan harapan. Taman Asuhan Al-Islam hadir sebagai tempat bernaung bagi anak-anak untuk tumbuh menjadi pribadi yang mandiri, berakhlak mulia, dan berlandaskan nilai-nilai Islami di jantung Yogyakarta.</p>
+  </div>
+</section>
+
+<!-- Statistik Anak -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:1.5rem;">Jumlah Anak Asuh</h2>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num">{{ profil.total_anak if profil and profil.total_anak else '[…]' }}</div>
+        <div class="stat-label">Total Anak Asuh</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">{{ profil.putra if profil and profil.putra else '[…]' }}</div>
+        <div class="stat-label">Anak Putra</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">{{ profil.putri if profil and profil.putri else '[…]' }}</div>
+        <div class="stat-label">Anak Putri</div>
+      </div>
+    </div>
+    <p style="font-size:.82rem;color:var(--gray-400);">* Data diperbarui oleh pengurus. Hubungi kami untuk informasi terkini.</p>
+  </div>
+</section>
+
+<!-- Visi & Misi Panti -->
+{% if profil %}
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;">
+      <div>
+        <h2 class="section-title" style="font-size:1.3rem;">Visi</h2>
+        <div style="border-left:4px solid var(--green-light);padding-left:1.2rem;margin-top:1rem;">
+          <p style="color:var(--gray-600);line-height:1.8;">{{ profil.visi or '[Visi belum diisi. Silakan lengkapi di panel admin.]' }}</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title" style="font-size:1.3rem;">Misi</h2>
+        <div style="margin-top:1rem;">
+          <p style="color:var(--gray-600);line-height:1.8;white-space:pre-line;">{{ profil.misi or '[Misi belum diisi. Silakan lengkapi di panel admin.]' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Jadwal Kegiatan Harian -->
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:1.5rem;">Jadwal Kegiatan Harian</h2>
+    {% if jadwal %}
+    <div style="overflow-x:auto;">
+      <table class="jadwal-table">
+        <thead>
+          <tr>
+            <th scope="col" style="width:140px;">Waktu</th>
+            <th scope="col">Kegiatan</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for j in jadwal %}
+          <tr>
+            <td>{{ j.jam }}</td>
+            <td>{{ j.kegiatan }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="admin-card" style="text-align:center;padding:2rem;color:var(--gray-400);">
+      <p>Jadwal kegiatan harian belum diisi. Silakan lengkapi di panel admin.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Kondisi Asrama -->
+{% if profil and profil.deskripsi_asrama %}
+<section class="section">
+  <div class="container">
+    <h2 class="section-title" style="font-size:1.3rem;margin-bottom:1rem;">Kondisi Asrama</h2>
+    <p style="color:var(--gray-600);line-height:1.8;max-width:760px;white-space:pre-line;">{{ profil.deskripsi_asrama }}</p>
+  </div>
+</section>
+{% endif %}
+
+<!-- CTA -->
+<section class="cta-banner">
+  <div class="container">
+    <h2>Dukung Anak-Anak Panti Al-Islam</h2>
+    <p>Donasi Anda akan membantu memenuhi kebutuhan pendidikan, kesehatan, dan kehidupan sehari-hari anak-anak kami.</p>
+    <a href="{{ url_for('donasi') }}" class="btn btn-gold btn-lg">Ikut Berkontribusi</a>
+  </div>
+</section>
+
+{% endblock %}

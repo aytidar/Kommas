@@ -1,0 +1,91 @@
+{% extends "admin/base.html" %}
+{% block title %}Donasi — Admin Al-Islam{% endblock %}
+{% block page_title %}Konfirmasi Donasi{% endblock %}
+{% block content %}
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem;">
+  <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+    <a href="{{ url_for('admin_donasi') }}" class="btn btn-sm {{ 'btn-primary' if not status_filter else 'btn-outline' }}">Semua</a>
+    <a href="{{ url_for('admin_donasi', status='menunggu') }}" class="btn btn-sm {{ 'btn-primary' if status_filter == 'menunggu' else 'btn-outline' }}">Menunggu</a>
+    <a href="{{ url_for('admin_donasi', status='terverifikasi') }}" class="btn btn-sm {{ 'btn-primary' if status_filter == 'terverifikasi' else 'btn-outline' }}">Terverifikasi</a>
+    <a href="{{ url_for('admin_donasi', status='ditolak') }}" class="btn btn-sm {{ 'btn-primary' if status_filter == 'ditolak' else 'btn-outline' }}">Ditolak</a>
+  </div>
+  <a href="{{ url_for('admin_donasi_export') }}" class="btn btn-sm btn-outline">📥 Ekspor CSV</a>
+</div>
+
+<div class="admin-card">
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Nama</th>
+          <th>Nominal</th>
+          <th>Tujuan</th>
+          <th>Metode</th>
+          <th>Tgl Transfer</th>
+          <th>Bukti</th>
+          <th>Status</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>{{ item.id }}</td>
+          <td>
+            {{ item.nama }}
+            {% if item.is_anonim %}<span class="badge badge-yellow">Anonim</span>{% endif %}
+          </td>
+          <td style="font-weight:700;color:var(--green-dark);">Rp {{ "{:,}".format(item.nominal).replace(",",".") }}</td>
+          <td>
+            {{ item.tujuan }}
+            {% if item.kebutuhan_nama and item.kebutuhan_nama != item.tujuan %}
+            <br><small style="color:var(--gray-400);">{{ item.kebutuhan_nama }}</small>
+            {% endif %}
+          </td>
+          <td>{{ item.metode }}</td>
+          <td>{{ item.tanggal_transfer }}</td>
+          <td>
+            {% if item.bukti_path %}
+            <a href="{{ url_for('static', filename='uploads/' ~ item.bukti_path) }}" target="_blank" class="btn-action btn-action-blue" style="display:inline-block;padding:.25rem .5rem;border-radius:4px;border:1.5px solid #93c5fd;color:#1d4ed8;font-size:.75rem;font-weight:600;">Lihat</a>
+            {% else %}<span style="color:var(--gray-400);font-size:.8rem;">-</span>{% endif %}
+          </td>
+          <td>
+            {% if item.status == 'menunggu' %}
+              <span class="badge badge-yellow">Menunggu</span>
+            {% elif item.status == 'terverifikasi' %}
+              <span class="badge badge-green">Terverifikasi</span>
+            {% else %}
+              <span class="badge badge-red">Ditolak</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="action-row">
+              {% if item.status != 'terverifikasi' %}
+              <form method="POST" action="{{ url_for('admin_donasi_status', id_=item.id) }}" style="display:inline;">
+                <input type="hidden" name="status" value="terverifikasi" />
+                <button type="submit" class="btn-action btn-action-green" onclick="return confirm('Verifikasi donasi ini?')">✓ Verifikasi</button>
+              </form>
+              {% endif %}
+              {% if item.status != 'ditolak' %}
+              <form method="POST" action="{{ url_for('admin_donasi_status', id_=item.id) }}" style="display:inline;">
+                <input type="hidden" name="status" value="ditolak" />
+                <button type="submit" class="btn-action btn-action-red" onclick="return confirm('Tolak donasi ini?')">✕ Tolak</button>
+              </form>
+              {% endif %}
+            </div>
+            {% if item.pesan %}
+            <div style="margin-top:.3rem;font-size:.75rem;color:var(--gray-400);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="{{ item.pesan }}">💬 {{ item.pesan }}</div>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="9" style="text-align:center;color:var(--gray-400);padding:2rem;">Tidak ada data.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

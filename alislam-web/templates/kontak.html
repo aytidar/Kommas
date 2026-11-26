@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Kontak — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}Hubungi Yayasan Al-Islam Tambakbayan Yogyakarta. Alamat, nomor telepon, dan email kami.{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a>
+      <span>›</span>
+      <span>Kontak</span>
+    </nav>
+    <h1>Kontak</h1>
+    <p>Hubungi kami untuk informasi lebih lanjut tentang program dan kegiatan yayasan</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;">
+
+      <div>
+        <h2 class="section-title" style="font-size:1.5rem;margin-bottom:1.5rem;">Informasi Kontak</h2>
+
+        <div style="display:flex;flex-direction:column;gap:1.5rem;">
+
+          <div class="info-box">
+            <h3>📍 Alamat</h3>
+            <p style="font-size:.93rem;color:var(--gray-600);line-height:1.7;">
+              Yayasan Al-Islam Tambakbayan<br>
+              Tambakbayan, Caturtunggal, Depok,<br>
+              Sleman, Daerah Istimewa Yogyakarta
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h3>📞 WhatsApp</h3>
+            <p style="font-size:.93rem;color:var(--gray-600);">
+              {% set wa = site_settings.get('whatsapp_number', '[ISI NO. WHATSAPP PENGURUS]') %}
+              <a href="https://wa.me/{{ wa.replace('+','').replace('-','').replace(' ','') }}"
+                 target="_blank" rel="noopener"
+                 style="color:var(--green-dark);font-weight:600;">
+                {{ wa }}
+              </a>
+            </p>
+          </div>
+
+          <div class="info-box">
+            <h3>🕐 Jam Operasional</h3>
+            <p style="font-size:.93rem;color:var(--gray-600);line-height:1.8;">
+              Senin – Jumat: 08.00 – 16.00 WIB<br>
+              Sabtu: 08.00 – 12.00 WIB<br>
+              Minggu &amp; Hari Libur: Tutup
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <div>
+        <div class="donasi-form-wrap">
+          <h2 style="font-size:1.1rem;color:var(--green-dark);margin-bottom:1.5rem;padding-bottom:.7rem;border-bottom:2px solid var(--green-pale);">Kirim Pesan</h2>
+          <form action="https://formsubmit.co/{{ '[ISI EMAIL YAYASAN]' }}" method="POST">
+            <input type="hidden" name="_subject" value="Pesan dari website Al-Islam" />
+            <input type="hidden" name="_captcha" value="false" />
+            <div class="form-group">
+              <label class="form-label" for="nama-kontak">Nama <span class="req">*</span></label>
+              <input id="nama-kontak" class="form-control" type="text" name="nama" required placeholder="Nama lengkap Anda" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email-kontak">Email <span class="req">*</span></label>
+              <input id="email-kontak" class="form-control" type="email" name="email" required placeholder="email@contoh.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="telepon-kontak">No. Telepon / WhatsApp</label>
+              <input id="telepon-kontak" class="form-control" type="tel" name="telepon" placeholder="08xxxxxxxxxx" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="pesan-kontak">Pesan <span class="req">*</span></label>
+              <textarea id="pesan-kontak" class="form-control" name="pesan" required placeholder="Tulis pesan Anda di sini..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Kirim Pesan</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Amal Usaha — Yayasan Al-Islam Tambakbayan Yogyakarta{% endblock %}
+{% block description %}Enam unit amal usaha Yayasan Al-Islam: Taman Asuhan, TK, SD, Taman Literasi Al-Qur'an, Sekolah Qur'an, dan PPAK YAI.{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ url_for('beranda') }}">Beranda</a>
+      <span>›</span>
+      <span>Amal Usaha</span>
+    </nav>
+    <h1>Amal Usaha</h1>
+    <p>Enam unit amal usaha yang dikelola oleh Yayasan Al-Islam Tambakbayan Yogyakarta</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid">
+
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">🏠</div>
+        <div class="card-body">
+          <h2 class="card-title">Taman Asuhan Al Islam</h2>
+          <p class="card-text">Rumah bagi kasih sayang dan harapan. Taman Asuhan Al-Islam hadir sebagai tempat bernaung bagi anak-anak untuk tumbuh menjadi pribadi yang mandiri, berakhlak mulia, dan berlandaskan nilai-nilai Islami di jantung Yogyakarta.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('taman_asuhan') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">🌱</div>
+        <div class="card-body">
+          <h2 class="card-title">TK Al-Islam</h2>
+          <p class="card-text">Membentuk fondasi generasi mulia sejak dini. TK Al-Islam menghadirkan lingkungan belajar yang ceria dan islami untuk menumbuhkan kreativitas, kemandirian, dan kecintaan anak pada Al-Qur'an.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('tk_alislam') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">📚</div>
+        <div class="card-body">
+          <h2 class="card-title">SD Al-Islam</h2>
+          <p class="card-text">Mewujudkan sekolah unggulan yang memadukan kecerdasan intelektual dengan kekuatan karakter Islami. SD Al-Islam membimbing setiap siswa untuk berprestasi secara akademik dan istiqomah dalam ibadah.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('sd_alislam') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">📖</div>
+        <div class="card-body">
+          <h2 class="card-title">Taman Literasi Al-Qur'an</h2>
+          <p class="card-text">Jembatan utama bagi ummat untuk mencintai dan memahami Kalamullah. Taman Literasi Al-Qur'an hadir sebagai pusat bimbingan bagi santri untuk memperdalam kemampuan membaca, tajwid, hingga tadabbur Al-Qur'an guna mewujudkan masyarakat yang melek literasi kitab suci.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('taman_literasi') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">🕌</div>
+        <div class="card-body">
+          <h2 class="card-title">Sekolah Qur'an</h2>
+          <p class="card-text">Wadah khusus dalam mencetak generasi penghafal Al-Qur'an (Hafidz/Hafidzah) yang berdedikasi tinggi. Melalui metode tahfidz yang terukur dan lingkungan yang suportif, kami membimbing santri untuk menjaga hafalan yang kuat (<em>itqan</em>) sekaligus menanamkan karakter Qur'ani dalam keseharian.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('sekolah_quran') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-placeholder" aria-hidden="true">🎓</div>
+        <div class="card-body">
+          <h2 class="card-title">PPAK YAI</h2>
+          <p class="card-text">Pusat penggerak ilmu dan penguatan spiritual di lingkungan Yayasan Al-Islam. PPAK YAI menyelenggarakan kajian strategis dan pembinaan berkelanjutan guna memastikan setiap langkah dakwah dan pendidikan tetap berlandaskan ilmu yang shahih serta relevan dengan tantangan zaman.</p>
+          <div class="card-footer-row">
+            <a href="{{ url_for('ppak_yai') }}" class="btn btn-primary btn-sm">Selengkapnya</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
